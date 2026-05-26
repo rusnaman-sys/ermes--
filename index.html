@@ -723,7 +723,7 @@ body{font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink)
 @media print{
   html,body{background:#fff}
   body{font-family:'Times New Roman',Georgia,serif;font-size:11pt;line-height:1.55;color:#000}
-  .toolbar,.print-hint,.pg-break,.mpb-t,.apb,button{display:none !important}
+  .toolbar,.print-hint,.pg-break,.mpb-t,.apb,button,.no-print{display:none !important}
   .page-wrap{margin:0;padding:0;max-width:none}
   .doc-page::before{display:none}
 
@@ -2842,7 +2842,7 @@ body{font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink)
 @media print{
   html,body{background:#fff}
   body{font-family:'Times New Roman',Georgia,serif;font-size:11pt;line-height:1.55;color:#000}
-  .toolbar,.print-hint,.pg-break,.mpb-t,.apb,button{display:none !important}
+  .toolbar,.print-hint,.pg-break,.mpb-t,.apb,button,.no-print{display:none !important}
   .page-wrap{margin:0;padding:0;max-width:none}
   .doc-page::before{display:none}
 
@@ -3348,7 +3348,7 @@ body{font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink)
 </tbody>
 </table>
 
-<p class="para" style="margin-top:10px;font-style:italic;font-size:11px;color:#666">Список оборудования автоматически из спецификации Приложения №1. Поставь «×» или «✓» в нужных месяцах напротив каждой позиции. Чтобы изменить состав оборудования — отредактируй спецификацию выше.</p>
+<p class="para no-print" style="margin-top:10px;font-style:italic;font-size:11px;color:#666">Список оборудования автоматически из спецификации Приложения №1. Поставь «×» или «✓» в нужных месяцах напротив каждой позиции. Чтобы изменить состав оборудования — отредактируй спецификацию выше.</p>
 
 <p class="section-head" style="margin-top:18px">Реквизиты и подписи сторон</p>
 <table class="req-table req-side">
@@ -4160,6 +4160,7 @@ function renderScheduleTable() {
   if (rows.length === 0) {
     // Пустая placeholder-строка пока спецификация не заполнена
     const tr = document.createElement('tr');
+    tr.className = 'no-print';
     tr.innerHTML = `<td colspan="12" class="center" style="color:#999;font-style:italic;padding:10px 6px">Заполни спецификацию в Приложении №1 — список оборудования появится здесь автоматически</td>`;
     body.appendChild(tr);
     return;
